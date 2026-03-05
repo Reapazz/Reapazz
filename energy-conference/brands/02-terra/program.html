@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERRA 2026 — Programme</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #EAE6DC;
+      font-family: 'DM Sans', sans-serif;
+      color: #162019;
+      padding: 40px 20px;
+    }
+
+    .programme-wrapper { max-width: 800px; margin: 0 auto; }
+
+    .prog-header {
+      background: #0D1F12;
+      border-radius: 4px;
+      padding: 40px 48px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prog-header-topo {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      border: 1px solid rgba(61,186,111,0.15);
+      box-shadow: 0 0 0 25px rgba(61,186,111,0.07), 0 0 0 50px rgba(61,186,111,0.04), 0 0 0 80px rgba(61,186,111,0.02);
+    }
+
+    .prog-header::after {
+      content: '';
+      display: block;
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 5px;
+      background: #3DBA6F;
+    }
+
+    .prog-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: #3DBA6F;
+      opacity: 0.8;
+      margin-bottom: 14px;
+    }
+
+    .prog-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 44px;
+      color: #F5F2EA;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .prog-title span { color: #3DBA6F; }
+
+    .prog-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(212,237,217,0.5);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Legend */
+    .track-legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: rgba(13,31,18,0.06);
+      border-radius: 3px;
+      border-left: 3px solid #3DBA6F;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .track-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .track-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(22,32,25,0.5);
+    }
+
+    /* Day block */
+    .day-block { margin-bottom: 24px; }
+
+    .day-header {
+      background: #0D1F12;
+      border-radius: 3px 3px 0 0;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .day-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #F5F2EA;
+    }
+
+    .day-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: #3DBA6F;
+      letter-spacing: 0.15em;
+    }
+
+    /* Session */
+    .session {
+      background: #F5F2EA;
+      border-left: 1px solid rgba(13,31,18,0.1);
+      border-right: 1px solid rgba(13,31,18,0.1);
+      border-bottom: 1px solid rgba(13,31,18,0.06);
+      padding: 16px 24px;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .session:last-child { border-radius: 0 0 3px 3px; }
+
+    .session.keynote { border-left: 3px solid #3DBA6F; background: rgba(61,186,111,0.04); }
+    .session.panel { border-left: 3px solid #C47A2A; background: rgba(196,122,42,0.04); }
+    .session.workshop { border-left: 3px solid #2D7A5B; background: rgba(45,122,91,0.04); }
+    .session.break { background: rgba(13,31,18,0.04); border-color: transparent; }
+
+    .session-time {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: rgba(22,32,25,0.3);
+      letter-spacing: 0.05em;
+      padding-top: 2px;
+    }
+
+    .session-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 1px;
+      margin-bottom: 6px;
+    }
+
+    .session-tag.keynote { background: rgba(61,186,111,0.12); color: #1F7A47; }
+    .session-tag.panel { background: rgba(196,122,42,0.12); color: #8B5A1A; }
+    .session-tag.workshop { background: rgba(45,122,91,0.12); color: #1F5A3D; }
+    .session-tag.break { background: rgba(13,31,18,0.07); color: rgba(22,32,25,0.4); }
+    .session-tag.networking { background: rgba(61,186,111,0.08); color: #3DBA6F; }
+
+    .session-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: #162019;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .session.break .session-title { font-weight: 400; color: rgba(22,32,25,0.35); font-size: 13px; }
+
+    .session-speaker { font-size: 12px; color: rgba(22,32,25,0.5); }
+    .session-location { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(61,186,111,0.6); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="programme-wrapper">
+
+    <div class="prog-header">
+      <div class="prog-header-topo"></div>
+      <p class="prog-label">// Official Programme</p>
+      <h1 class="prog-title"><span>TERRA</span> 2026</h1>
+      <p class="prog-subtitle">14–15 October · Kew Gardens Conference Centre, London</p>
+    </div>
+
+    <div class="track-legend">
+      <div class="track-item"><div class="track-dot" style="background:#3DBA6F"></div><span class="track-label">Keynote</span></div>
+      <div class="track-item"><div class="track-dot" style="background:#C47A2A"></div><span class="track-label">Panel</span></div>
+      <div class="track-item"><div class="track-dot" style="background:#2D7A5B"></div><span class="track-label">Workshop</span></div>
+      <div class="track-item"><div class="track-dot" style="background:#D4EDD9"></div><span class="track-label">Networking</span></div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-title">Day One — Roots &amp; Reality</span>
+        <span class="day-date">14 OCT 2026</span>
+      </div>
+
+      <div class="session break"><span class="session-time">08:00</span><div><span class="session-tag break">Registration</span><p class="session-title">Registration & Morning Coffee</p><p class="session-location">// Garden Lobby, Ground Floor</p></div></div>
+
+      <div class="session keynote"><span class="session-time">09:30</span><div><span class="session-tag keynote">Opening Keynote</span><p class="session-title">The Energy Transition Is Not a Choice: The Science, the Stakes, and the Opportunity</p><p class="session-speaker">Dr. Sarah Chen — CEO, GridTech Global</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session panel"><span class="session-time">10:30</span><div><span class="session-tag panel">Panel</span><p class="session-title">Land, Community, and the New Energy Map — Who Decides Where We Build?</p><p class="session-speaker">J. Okafor · L. Bergström · A. Reyes · M. Tanaka</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session break"><span class="session-time">12:00</span><div><span class="session-tag break">Break</span><p class="session-title">Lunch & Exhibition</p><p class="session-location">// Orangery, Ground Floor</p></div></div>
+
+      <div class="session keynote"><span class="session-time">13:30</span><div><span class="session-tag keynote">Keynote</span><p class="session-title">Solar at Gigascale: From Rooftop to Desert Array in One Decade</p><p class="session-speaker">Lena Bergström — CTO, NordPower</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session workshop"><span class="session-time">14:30</span><div><span class="session-tag workshop">Workshop</span><p class="session-title">Nature-Positive Energy Development — Frameworks and Case Studies</p><p class="session-speaker">Facilitated workshops — parallel sessions A & B</p><p class="session-location">// Breakout Rooms 1A + 1B</p></div></div>
+
+      <div class="session break"><span class="session-time">15:45</span><div><span class="session-tag break">Break</span><p class="session-title">Afternoon Coffee & Garden Walk</p><p class="session-location">// Kew Gardens Terrace</p></div></div>
+
+      <div class="session keynote"><span class="session-time">16:15</span><div><span class="session-tag keynote">Keynote</span><p class="session-title">The Role of Biodiversity Data in Energy Planning: A New Frontier</p><p class="session-speaker">Prof. Yuki Tanaka — Stanford Energy AI Lab</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session" style="border-left: 3px solid #3DBA6F; background: rgba(61,186,111,0.03);"><span class="session-time">17:30</span><div><span class="session-tag networking">Networking</span><p class="session-title">Garden Reception — Day 1 Close</p><p class="session-location">// Kew Gardens Terrace & Lawn</p></div></div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-title">Day Two — Capital &amp; Change</span>
+        <span class="day-date">15 OCT 2026</span>
+      </div>
+
+      <div class="session break"><span class="session-time">08:30</span><div><span class="session-tag break">Morning</span><p class="session-title">Morning Coffee & Exhibition</p><p class="session-location">// Orangery, Ground Floor</p></div></div>
+
+      <div class="session keynote"><span class="session-time">09:15</span><div><span class="session-tag keynote">Opening Keynote</span><p class="session-title">Green Finance at Scale: Unlocking the Capital the Transition Needs</p><p class="session-speaker">Marcus Reid — Managing Partner, Apex Energy Capital</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session panel"><span class="session-time">10:15</span><div><span class="session-tag panel">Panel</span><p class="session-title">Policy Certainty and the Investment Gap — A Conversation with Global Regulators</p><p class="session-speaker">M. Reid · Dr. A. Dubois · T. Nakamura · S. Al-Rashid</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session workshop"><span class="session-time">11:30</span><div><span class="session-tag workshop">Workshop</span><p class="session-title">Track Workshops: Offshore Wind · Community Energy · Agrivoltaics</p><p class="session-speaker">Rooms 2A, 2B, 2C — choose your track</p><p class="session-location">// Level 2 Breakout Suites</p></div></div>
+
+      <div class="session break"><span class="session-time">13:00</span><div><span class="session-tag break">Lunch</span><p class="session-title">Lunch, Roundtables & Expo</p><p class="session-location">// Orangery, Ground Floor</p></div></div>
+
+      <div class="session keynote"><span class="session-time">14:30</span><div><span class="session-tag keynote">Keynote</span><p class="session-title">Regenerative Energy: Building Infrastructure That Gives Back to the Land</p><p class="session-speaker">Dr. Fatima Al-Rashid — Global Nuclear Energy Forum</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session panel"><span class="session-time">15:30</span><div><span class="session-tag panel">Panel</span><p class="session-title">Closing Conversation: The Energy System We Want to Leave Behind</p><p class="session-speaker">All keynote speakers · Moderated</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session break"><span class="session-time">16:30</span><div><span class="session-tag break">Close</span><p class="session-title">Closing Remarks & TERRA Stewardship Awards</p><p class="session-location">// Great Hall, Level 1</p></div></div>
+
+      <div class="session" style="border-left:3px solid #3DBA6F;background:rgba(61,186,111,0.03);"><span class="session-time">17:30</span><div><span class="session-tag networking">Networking</span><p class="session-title">Farewell Drinks in the Garden</p><p class="session-location">// Kew Gardens Lawn</p></div></div>
+    </div>
+
+  </div>
+</body>
+</html>

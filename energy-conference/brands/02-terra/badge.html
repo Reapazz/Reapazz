@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERRA 2026 — Name Badges</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #CCC5B5;
+      font-family: 'DM Sans', sans-serif;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    h2 {
+      color: #0D1F12;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-family: 'DM Mono', monospace;
+      text-align: center;
+      opacity: 0.5;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Badge base */
+    .badge {
+      width: 340px;
+      background: #F5F2EA;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(13,31,18,0.2), 0 2px 8px rgba(13,31,18,0.1);
+    }
+
+    .badge-top {
+      background: #0D1F12;
+      padding: 16px 24px 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Topo circles in badge top */
+    .badge-topo {
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      border: 1px solid rgba(61,186,111,0.2);
+      box-shadow: 0 0 0 15px rgba(61,186,111,0.08), 0 0 0 30px rgba(61,186,111,0.04);
+    }
+
+    .badge-punch-hole {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #CCC5B5;
+      border: 2px dashed rgba(61,186,111,0.4);
+      margin: 0 auto 12px;
+    }
+
+    .badge-conf-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #3DBA6F;
+      text-align: center;
+      letter-spacing: 0.1em;
+    }
+
+    .badge-conf-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      color: rgba(212,237,217,0.4);
+      text-align: center;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .green-stripe {
+      height: 4px;
+      background: #3DBA6F;
+    }
+
+    .badge-body {
+      padding: 18px 24px 22px;
+    }
+
+    .badge-category {
+      display: inline-block;
+      background: rgba(13,31,18,0.08);
+      color: #2D3B32;
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    .badge-category.speaker {
+      background: rgba(61,186,111,0.12);
+      color: #1F7A47;
+    }
+
+    .badge-category.vip {
+      background: rgba(196,122,42,0.12);
+      color: #8B5A1A;
+    }
+
+    .badge-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #162019;
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+
+    .badge-role {
+      font-size: 12px;
+      color: rgba(22,32,25,0.55);
+      margin-bottom: 3px;
+    }
+
+    .badge-company {
+      font-size: 12px;
+      font-weight: 600;
+      color: #3DBA6F;
+      margin-bottom: 16px;
+    }
+
+    .badge-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(13,31,18,0.08);
+      padding-top: 12px;
+    }
+
+    .badge-qr-box {
+      width: 56px; height: 56px;
+      background: rgba(13,31,18,0.06);
+      border: 1px solid rgba(13,31,18,0.12);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-id-block { text-align: right; }
+
+    .badge-id-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(22,32,25,0.3);
+      margin-bottom: 3px;
+    }
+
+    .badge-id-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: rgba(61,186,111,0.7);
+    }
+
+    /* Back of badge */
+    .back-badge {
+      width: 340px;
+      background: #F5F2EA;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(13,31,18,0.2);
+    }
+
+    .back-top {
+      background: #3DBA6F;
+      padding: 16px 24px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #0D1F12;
+    }
+
+    .back-conf-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      color: rgba(13,31,18,0.5);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .back-body { padding: 18px 24px 20px; }
+
+    .back-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(22,32,25,0.35);
+      margin-bottom: 10px;
+    }
+
+    .back-schedule {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .back-sched-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-left: 2px solid #3DBA6F;
+      background: rgba(61,186,111,0.05);
+    }
+
+    .back-sched-key {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: rgba(22,32,25,0.4);
+      letter-spacing: 0.1em;
+    }
+
+    .back-sched-val {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: #162019;
+    }
+
+    .back-wifi {
+      background: #0D1F12;
+      border-radius: 2px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .back-wifi-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #3DBA6F;
+      margin-bottom: 3px;
+    }
+
+    .back-wifi-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: #D4EDD9;
+    }
+
+    .back-footer {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      color: rgba(22,32,25,0.25);
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(13,31,18,0.07);
+      letter-spacing: 0.1em;
+    }
+
+    .print-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: rgba(13,31,18,0.35);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>// TERRA 2026 — Badge Designs (Print @ 100mm × 150mm)</h2>
+
+  <div class="badge-row">
+
+    <!-- Attendee front -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">FRONT — ATTENDEE</p>
+      <div class="badge">
+        <div class="badge-top">
+          <div class="badge-topo"></div>
+          <div class="badge-punch-hole"></div>
+          <p class="badge-conf-name">TERRA</p>
+          <p class="badge-conf-sub">Energy Conference · London · 2026</p>
+        </div>
+        <div class="green-stripe"></div>
+        <div class="badge-body">
+          <div class="badge-category">Attendee</div>
+          <p class="badge-name">Alexandra<br />Morrison</p>
+          <p class="badge-role">Head of Energy Policy</p>
+          <p class="badge-company">Meridian Energy Group</p>
+          <div class="badge-bottom">
+            <div class="badge-qr-box">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <rect x="2" y="2" width="12" height="12" rx="1" stroke="#0D1F12" stroke-width="1.5"/>
+                <rect x="5" y="5" width="6" height="6" fill="#0D1F12"/>
+                <rect x="22" y="2" width="12" height="12" rx="1" stroke="#0D1F12" stroke-width="1.5"/>
+                <rect x="25" y="5" width="6" height="6" fill="#0D1F12"/>
+                <rect x="2" y="22" width="12" height="12" rx="1" stroke="#0D1F12" stroke-width="1.5"/>
+                <rect x="5" y="25" width="6" height="6" fill="#0D1F12"/>
+                <rect x="22" y="22" width="4" height="4" fill="#0D1F12"/>
+                <rect x="28" y="22" width="4" height="4" fill="#0D1F12"/>
+                <rect x="22" y="28" width="4" height="4" fill="#0D1F12"/>
+                <rect x="28" y="28" width="4" height="4" fill="#0D1F12"/>
+              </svg>
+            </div>
+            <div class="badge-id-block">
+              <p class="badge-id-label">Attendee ID</p>
+              <p class="badge-id-val">TRA-2026-0147</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Speaker front -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">FRONT — SPEAKER</p>
+      <div class="badge">
+        <div class="badge-top">
+          <div class="badge-topo"></div>
+          <div class="badge-punch-hole"></div>
+          <p class="badge-conf-name">TERRA</p>
+          <p class="badge-conf-sub">Energy Conference · London · 2026</p>
+        </div>
+        <div class="green-stripe"></div>
+        <div class="badge-body">
+          <div class="badge-category speaker">Speaker</div>
+          <p class="badge-name">Dr. James<br />Okafor</p>
+          <p class="badge-role">Director, Energy Transition</p>
+          <p class="badge-company">International Energy Agency</p>
+          <div class="badge-bottom">
+            <div class="badge-qr-box">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <rect x="2" y="2" width="12" height="12" rx="1" stroke="#3DBA6F" stroke-width="1.5"/>
+                <rect x="5" y="5" width="6" height="6" fill="#3DBA6F"/>
+                <rect x="22" y="2" width="12" height="12" rx="1" stroke="#3DBA6F" stroke-width="1.5"/>
+                <rect x="25" y="5" width="6" height="6" fill="#3DBA6F"/>
+                <rect x="2" y="22" width="12" height="12" rx="1" stroke="#3DBA6F" stroke-width="1.5"/>
+                <rect x="5" y="25" width="6" height="6" fill="#3DBA6F"/>
+                <rect x="22" y="22" width="4" height="4" fill="#3DBA6F"/>
+                <rect x="28" y="22" width="4" height="4" fill="#3DBA6F"/>
+                <rect x="22" y="28" width="4" height="4" fill="#3DBA6F"/>
+                <rect x="28" y="28" width="4" height="4" fill="#3DBA6F"/>
+              </svg>
+            </div>
+            <div class="badge-id-block">
+              <p class="badge-id-label">Speaker ID</p>
+              <p class="badge-id-val">TRA-SPK-0012</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">BACK — ALL BADGES</p>
+      <div class="back-badge">
+        <div class="back-top">
+          <span class="back-logo">TERRA</span>
+          <span class="back-conf-sub">London<br />Oct 2026</span>
+        </div>
+        <div class="back-body">
+          <p class="back-section-label">Conference at a glance</p>
+          <div class="back-schedule">
+            <div class="back-sched-item">
+              <span class="back-sched-key">Day 1</span>
+              <span class="back-sched-val">14 Oct · Grand Hall, Level 2</span>
+            </div>
+            <div class="back-sched-item">
+              <span class="back-sched-key">Day 2</span>
+              <span class="back-sched-val">15 Oct · Pavilion + Breakouts</span>
+            </div>
+            <div class="back-sched-item">
+              <span class="back-sched-key">Registration</span>
+              <span class="back-sched-val">08:00 – 09:30, Main Lobby</span>
+            </div>
+            <div class="back-sched-item">
+              <span class="back-sched-key">Help Desk</span>
+              <span class="back-sched-val">+44 20 7946 0000</span>
+            </div>
+          </div>
+
+          <div class="back-wifi">
+            <p class="back-wifi-label">Wi-Fi Network</p>
+            <p class="back-wifi-val">TERRA_2026 · pw: energy2026</p>
+          </div>
+
+          <p class="back-footer">terra2026.com · #TERRA2026 · Badge must be worn at all times</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

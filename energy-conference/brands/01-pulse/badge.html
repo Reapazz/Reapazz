@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULSE 2026 — Name Badges</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #111;
+      font-family: 'Inter', sans-serif;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    h2 {
+      color: #aaa;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ── Standard Badge ── */
+    .badge {
+      width: 340px;
+      background: #0A0E27;
+      border: 1px solid rgba(0,240,255,0.2);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0,240,255,0.05);
+    }
+
+    .badge::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, #7B2FBE, #00F0FF);
+    }
+
+    .badge-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,240,255,0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,240,255,0.4) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.03;
+      pointer-events: none;
+    }
+
+    .badge-punch-hole {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #111;
+      border: 2px dashed rgba(0,240,255,0.3);
+      margin: 16px auto 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-conf-name {
+      text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: #00F0FF;
+      padding: 12px 24px 0;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-divider {
+      height: 1px;
+      background: rgba(0,240,255,0.12);
+      margin: 12px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-body {
+      padding: 8px 24px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-attendee-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: #F0F4FF;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .badge-role {
+      font-size: 13px;
+      color: rgba(232,236,255,0.6);
+      margin-bottom: 4px;
+    }
+
+    .badge-company {
+      font-size: 13px;
+      font-weight: 500;
+      color: #00F0FF;
+      margin-bottom: 20px;
+    }
+
+    .badge-category {
+      display: inline-block;
+      background: rgba(0,240,255,0.1);
+      border: 1px solid rgba(0,240,255,0.2);
+      color: #00F0FF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+
+    .badge-category.speaker {
+      background: rgba(123,47,190,0.15);
+      border-color: rgba(123,47,190,0.4);
+      color: #B47FDB;
+    }
+
+    .badge-category.vip {
+      background: rgba(255,200,0,0.08);
+      border-color: rgba(255,200,0,0.25);
+      color: #FFD700;
+    }
+
+    .badge-qr {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .badge-qr-placeholder {
+      width: 64px;
+      height: 64px;
+      background: rgba(0,240,255,0.06);
+      border: 1px solid rgba(0,240,255,0.15);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-qr-placeholder svg {
+      opacity: 0.5;
+    }
+
+    .badge-id-block {
+      text-align: right;
+    }
+
+    .badge-id-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      color: rgba(232,236,255,0.25);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .badge-id-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: rgba(0,240,255,0.5);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Lanyard strip (print guide) ── */
+    .print-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(255,255,255,0.2);
+      text-align: center;
+      letter-spacing: 0.1em;
+    }
+
+    .back-badge {
+      width: 340px;
+      background: #1A1F3A;
+      border: 1px solid rgba(0,240,255,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .back-badge::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, #00F0FF, #7B2FBE);
+    }
+
+    .back-content {
+      padding: 20px 24px 24px;
+    }
+
+    .back-conf-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #00F0FF;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .back-conf-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: rgba(240,244,255,0.4);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .back-info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .back-info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(0,240,255,0.05);
+      border-left: 2px solid rgba(0,240,255,0.3);
+    }
+
+    .back-info-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(0,240,255,0.6);
+    }
+
+    .back-info-val {
+      font-size: 11px;
+      font-weight: 500;
+      color: #E8ECFF;
+    }
+
+    .back-wifi {
+      background: rgba(0,240,255,0.05);
+      border: 1px solid rgba(0,240,255,0.1);
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .back-wifi-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(0,240,255,0.5);
+      margin-bottom: 4px;
+    }
+
+    .back-wifi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #00F0FF;
+    }
+
+    .back-footer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: rgba(232,236,255,0.2);
+      letter-spacing: 0.1em;
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0,240,255,0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>// PULSE 2026 — Badge Designs (Print @ 100mm × 150mm)</h2>
+
+  <div class="badge-row">
+
+    <!-- Attendee Badge - FRONT -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">FRONT — ATTENDEE</p>
+      <div class="badge">
+        <div class="badge-grid-overlay"></div>
+        <div class="badge-punch-hole"></div>
+        <p class="badge-conf-name">PULSE · Energy Conference 2026</p>
+        <div class="badge-divider"></div>
+        <div class="badge-body">
+          <div class="badge-category">Attendee</div>
+          <p class="badge-attendee-name">Alexandra<br />Morrison</p>
+          <p class="badge-role">Head of Energy Policy</p>
+          <p class="badge-company">Meridian Energy Group</p>
+          <div class="badge-qr">
+            <div class="badge-qr-placeholder">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="2" width="14" height="14" rx="1" stroke="#00F0FF" stroke-width="1.5"/>
+                <rect x="5" y="5" width="8" height="8" fill="#00F0FF"/>
+                <rect x="24" y="2" width="14" height="14" rx="1" stroke="#00F0FF" stroke-width="1.5"/>
+                <rect x="27" y="5" width="8" height="8" fill="#00F0FF"/>
+                <rect x="2" y="24" width="14" height="14" rx="1" stroke="#00F0FF" stroke-width="1.5"/>
+                <rect x="5" y="27" width="8" height="8" fill="#00F0FF"/>
+                <rect x="24" y="24" width="4" height="4" fill="#00F0FF"/>
+                <rect x="30" y="24" width="4" height="4" fill="#00F0FF"/>
+                <rect x="24" y="30" width="4" height="4" fill="#00F0FF"/>
+                <rect x="30" y="30" width="4" height="4" fill="#00F0FF"/>
+              </svg>
+            </div>
+            <div class="badge-id-block">
+              <p class="badge-id-label">Attendee ID</p>
+              <p class="badge-id-value">PLZ-2026-0147</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Speaker Badge - FRONT -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">FRONT — SPEAKER</p>
+      <div class="badge">
+        <div class="badge-grid-overlay"></div>
+        <div class="badge-punch-hole"></div>
+        <p class="badge-conf-name">PULSE · Energy Conference 2026</p>
+        <div class="badge-divider"></div>
+        <div class="badge-body">
+          <div class="badge-category speaker">Speaker</div>
+          <p class="badge-attendee-name">Dr. James<br />Okafor</p>
+          <p class="badge-role">Director, Energy Transition</p>
+          <p class="badge-company">International Energy Agency</p>
+          <div class="badge-qr">
+            <div class="badge-qr-placeholder">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="2" width="14" height="14" rx="1" stroke="#B47FDB" stroke-width="1.5"/>
+                <rect x="5" y="5" width="8" height="8" fill="#B47FDB"/>
+                <rect x="24" y="2" width="14" height="14" rx="1" stroke="#B47FDB" stroke-width="1.5"/>
+                <rect x="27" y="5" width="8" height="8" fill="#B47FDB"/>
+                <rect x="2" y="24" width="14" height="14" rx="1" stroke="#B47FDB" stroke-width="1.5"/>
+                <rect x="5" y="27" width="8" height="8" fill="#B47FDB"/>
+                <rect x="24" y="24" width="4" height="4" fill="#B47FDB"/>
+                <rect x="30" y="24" width="4" height="4" fill="#B47FDB"/>
+                <rect x="24" y="30" width="4" height="4" fill="#B47FDB"/>
+                <rect x="30" y="30" width="4" height="4" fill="#B47FDB"/>
+              </svg>
+            </div>
+            <div class="badge-id-block">
+              <p class="badge-id-label">Speaker ID</p>
+              <p class="badge-id-value">PLZ-SPK-0012</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Badge BACK (same for all) -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">BACK — ALL BADGES</p>
+      <div class="back-badge">
+        <div class="back-content">
+          <p class="back-conf-logo">PULSE</p>
+          <p class="back-conf-sub">Energy Conference · London · Oct 2026</p>
+
+          <div class="back-info-row">
+            <div class="back-info-item">
+              <span class="back-info-key">Day 1</span>
+              <span class="back-info-val">14 October · Grand Hall, Level 2</span>
+            </div>
+            <div class="back-info-item">
+              <span class="back-info-key">Day 2</span>
+              <span class="back-info-val">15 October · Pavilion + Breakouts</span>
+            </div>
+            <div class="back-info-item">
+              <span class="back-info-key">Registration</span>
+              <span class="back-info-val">08:00 – 09:30, Main Lobby</span>
+            </div>
+            <div class="back-info-item">
+              <span class="back-info-key">Helpdesk</span>
+              <span class="back-info-val">+44 20 7946 0000</span>
+            </div>
+          </div>
+
+          <div class="back-wifi">
+            <p class="back-wifi-label">// Conference Wi-Fi</p>
+            <p class="back-wifi-val">PULSE_2026 &nbsp;·&nbsp; pw: energy2026</p>
+          </div>
+
+          <p class="back-footer">pulse2026.com &nbsp;·&nbsp; #PULSE2026 &nbsp;·&nbsp; This badge must be worn at all times</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

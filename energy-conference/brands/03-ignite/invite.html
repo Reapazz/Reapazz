@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGNITE Energy Conference 2026 — Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forge: #0E0B08;
+      --charcoal: #1E1A16;
+      --ash: #3A3530;
+      --ember: #E8300A;
+      --gold: #D4922A;
+      --iron: #F4F1EC;
+      --warm-white: #F0EDE8;
+    }
+
+    body {
+      background: #060402;
+      font-family: 'Barlow', sans-serif;
+      color: var(--warm-white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .invite-wrapper {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .card {
+      background: var(--forge);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 60px rgba(232,48,10,0.1);
+    }
+
+    /* Ember glow effect */
+    .ember-glow {
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,48,10,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* Halftone texture */
+    .halftone {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(244,241,236,0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    /* Diagonal slash element */
+    .slash-deco {
+      position: absolute;
+      top: 0; right: 0;
+      width: 200px;
+      height: 100%;
+      background: linear-gradient(165deg, rgba(232,48,10,0.07) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* ── Header ── */
+    .card-header {
+      padding: 52px 56px 40px;
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid rgba(244,241,236,0.07);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .conf-eyebrow {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    .conf-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 96px;
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--iron);
+    }
+
+    /* Underline accent */
+    .title-underline {
+      width: 80px;
+      height: 4px;
+      background: var(--ember);
+      margin-top: 12px;
+    }
+
+    .header-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: rgba(244,241,236,0.08);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── Body ── */
+    .card-body {
+      padding: 44px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .recipient-block {
+      margin-bottom: 36px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(244,241,236,0.07);
+    }
+
+    .to-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(240,237,232,0.35);
+      margin-bottom: 8px;
+    }
+
+    .recipient-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.03em;
+      color: var(--iron);
+    }
+
+    .body-text {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(240,237,232,0.65);
+      margin-bottom: 36px;
+    }
+
+    .body-text strong {
+      color: var(--warm-white);
+    }
+
+    /* Callout stat row */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-bottom: 40px;
+      background: rgba(244,241,236,0.04);
+    }
+
+    .stat-cell {
+      background: var(--charcoal);
+      padding: 20px 24px;
+      position: relative;
+    }
+
+    .stat-cell::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--ember);
+    }
+
+    .stat-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(240,237,232,0.35);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      color: var(--iron);
+      line-height: 1.1;
+    }
+
+    /* Bold statement */
+    .statement {
+      background: var(--ember);
+      padding: 20px 28px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    .statement::before {
+      content: '"';
+      position: absolute;
+      top: -10px; left: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: rgba(14,11,8,0.3);
+      line-height: 1;
+    }
+
+    .statement-text {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--iron);
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* CTA */
+    .cta-block {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--ember);
+      color: var(--iron);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      padding: 14px 32px;
+      text-decoration: none;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 12px 100%);
+      transition: all 0.15s;
+    }
+
+    .cta-btn:hover {
+      background: var(--gold);
+    }
+
+    .cta-note {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      color: rgba(240,237,232,0.3);
+      letter-spacing: 0.1em;
+    }
+
+    .cta-note strong {
+      color: rgba(232,48,10,0.7);
+    }
+
+    /* ── Footer ── */
+    .card-footer {
+      background: rgba(0,0,0,0.4);
+      border-top: 1px solid rgba(232,48,10,0.15);
+      padding: 18px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      color: var(--ember);
+    }
+
+    .footer-meta {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 9px;
+      color: rgba(240,237,232,0.2);
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 600px) {
+      .card-header { padding: 36px 28px 28px; }
+      .card-body { padding: 28px 28px 32px; }
+      .card-footer { padding: 14px 28px; }
+      .conf-title { font-size: 68px; }
+      .header-year { font-size: 52px; }
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="invite-wrapper">
+    <div class="card">
+      <div class="ember-glow"></div>
+      <div class="halftone"></div>
+      <div class="slash-deco"></div>
+
+      <!-- Header -->
+      <div class="card-header">
+        <p class="conf-eyebrow">// Energy Conference · Exclusive Invitation · 2026</p>
+        <div class="header-inner">
+          <div>
+            <h1 class="conf-title">IGNITE</h1>
+            <div class="title-underline"></div>
+          </div>
+          <div class="header-year">2026</div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body">
+        <div class="recipient-block">
+          <p class="to-label">Invitation extended to</p>
+          <p class="recipient-name">[Guest Name]</p>
+        </div>
+
+        <p class="body-text">
+          The energy sector is in its most consequential moment in a century. <strong>IGNITE 2026</strong> exists for the people at the centre of it — the engineers, executives, investors, and policymakers who are not waiting to see what happens next. <strong>They are deciding it.</strong><br /><br />
+          Over two intensive days, IGNITE brings together the industry's most formidable voices for straight-talking keynotes, hard-hitting panels, and no-fluff roundtables.
+        </p>
+
+        <!-- Stats -->
+        <div class="stat-row">
+          <div class="stat-cell">
+            <p class="stat-label">Speakers</p>
+            <p class="stat-value">28 World-Class Experts</p>
+          </div>
+          <div class="stat-cell">
+            <p class="stat-label">Attendees</p>
+            <p class="stat-value">800+ Industry Leaders</p>
+          </div>
+          <div class="stat-cell">
+            <p class="stat-label">14–15 Oct 2026</p>
+            <p class="stat-value">London, UK</p>
+          </div>
+        </div>
+
+        <!-- Statement -->
+        <div class="statement">
+          <p class="statement-text">"The world needs more energy. The grid cannot wait. Neither can this conversation."</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-block">
+          <a href="#" class="cta-btn">CONFIRM YOUR PLACE →</a>
+          <p class="cta-note">RSVP: <strong>ignite2026.com/invite</strong><br />Deadline: 01 September 2026</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="card-footer">
+        <span class="footer-brand">IGNITE</span>
+        <span class="footer-meta">IGNITE ENERGY CONFERENCE 2026 · ignite2026.com · #IGNITE2026</span>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

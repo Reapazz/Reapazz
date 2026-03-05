@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERRA Energy Conference 2026 — Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest: #0D1F12;
+      --green: #3DBA6F;
+      --amber: #C47A2A;
+      --linen: #F5F2EA;
+      --slate: #2D3B32;
+      --moss: #D4EDD9;
+      --deep: #162019;
+    }
+
+    body {
+      background: #EAE6DC;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .invite-wrapper {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--linen);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(13,31,18,0.15), 0 40px 80px rgba(13,31,18,0.1);
+      position: relative;
+    }
+
+    /* Top botanical strip */
+    .card-top {
+      background: var(--forest);
+      padding: 40px 52px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Topographic pattern */
+    .topo-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='100' cy='100' r='90' fill='none' stroke='%233DBA6F' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='70' fill='none' stroke='%233DBA6F' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='50' fill='none' stroke='%233DBA6F' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='30' fill='none' stroke='%233DBA6F' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    .conf-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+
+    .conf-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 68px;
+      line-height: 0.95;
+      color: var(--linen);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .conf-title span {
+      color: var(--green);
+    }
+
+    .conf-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: rgba(212,237,217,0.6);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Leaf decoration SVG */
+    .leaf-deco {
+      position: absolute;
+      bottom: -20px;
+      right: 40px;
+      opacity: 0.12;
+    }
+
+    /* Green bar divider */
+    .green-bar {
+      height: 6px;
+      background: var(--green);
+    }
+
+    /* ── Body ── */
+    .card-body {
+      padding: 40px 52px;
+      background: var(--linen);
+    }
+
+    .invite-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(13,31,18,0.1);
+    }
+
+    .you-invited {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(22,32,25,0.4);
+      margin-bottom: 8px;
+    }
+
+    .recipient-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--deep);
+    }
+
+    .invite-date-badge {
+      text-align: right;
+    }
+
+    .date-month {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .date-number {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 40px;
+      color: var(--deep);
+      line-height: 1;
+    }
+
+    .date-year {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: rgba(22,32,25,0.4);
+    }
+
+    .body-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(22,32,25,0.7);
+      margin-bottom: 32px;
+    }
+
+    .body-text strong {
+      color: var(--deep);
+      font-weight: 600;
+    }
+
+    /* Details */
+    .details-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .detail-box {
+      background: var(--forest);
+      border-radius: 3px;
+      padding: 16px 20px;
+    }
+
+    .detail-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--green);
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--moss);
+      line-height: 1.4;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-left: 3px solid var(--green);
+      padding: 12px 20px;
+      margin-bottom: 32px;
+      background: rgba(61,186,111,0.05);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .pull-quote-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--forest);
+      color: var(--green);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 2px solid var(--forest);
+    }
+
+    .cta-btn:hover {
+      background: var(--green);
+      color: var(--forest);
+      border-color: var(--green);
+    }
+
+    .cta-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: rgba(22,32,25,0.4);
+    }
+
+    .cta-note strong {
+      color: var(--green);
+    }
+
+    /* Footer */
+    .card-footer {
+      background: var(--forest);
+      padding: 16px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--green);
+    }
+
+    .footer-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: rgba(212,237,217,0.3);
+      letter-spacing: 0.15em;
+    }
+
+    @media (max-width: 600px) {
+      .card-top { padding: 32px 28px 28px; }
+      .card-body { padding: 28px 28px 32px; }
+      .card-footer { padding: 14px 28px; }
+      .conf-title { font-size: 48px; }
+      .details-row { grid-template-columns: 1fr; }
+      .invite-header { flex-direction: column; gap: 16px; }
+      .invite-date-badge { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="invite-wrapper">
+    <div class="card">
+
+      <!-- Top dark section -->
+      <div class="card-top">
+        <div class="topo-overlay"></div>
+        <p class="conf-label">Energy Conference 2026 · Exclusive Invitation</p>
+        <h1 class="conf-title">TER<span>RA</span></h1>
+        <p class="conf-tagline">"Energy in harmony with the world."</p>
+
+        <!-- Leaf SVG decoration -->
+        <svg class="leaf-deco" width="160" height="200" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M80 180 C80 180 10 120 20 60 C30 0 80 20 80 20 C80 20 130 0 140 60 C150 120 80 180 80 180Z" fill="#3DBA6F"/>
+          <line x1="80" y1="20" x2="80" y2="180" stroke="#0D1F12" stroke-width="2"/>
+          <line x1="80" y1="70" x2="50" y2="90" stroke="#0D1F12" stroke-width="1.5"/>
+          <line x1="80" y1="90" x2="110" y2="110" stroke="#0D1F12" stroke-width="1.5"/>
+          <line x1="80" y1="110" x2="52" y2="130" stroke="#0D1F12" stroke-width="1.5"/>
+          <line x1="80" y1="130" x2="108" y2="150" stroke="#0D1F12" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- Green bar -->
+      <div class="green-bar"></div>
+
+      <!-- Body -->
+      <div class="card-body">
+        <div class="invite-header">
+          <div>
+            <p class="you-invited">You are invited</p>
+            <h2 class="recipient-name">[Guest Name]</h2>
+          </div>
+          <div class="invite-date-badge">
+            <p class="date-month">October</p>
+            <p class="date-number">14–15</p>
+            <p class="date-year">2026</p>
+          </div>
+        </div>
+
+        <p class="body-text">
+          We are honoured to extend this personal invitation to <strong>TERRA 2026</strong> — a two-day conference at the intersection of energy, sustainability, and the decisions that will shape the planet for generations.<br /><br />
+          TERRA brings together <strong>heads of industry, scientists, investors, and policymakers</strong> united by a single conviction: that the energy transition is not a constraint, but the greatest economic and moral opportunity of our time.
+        </p>
+
+        <div class="pull-quote">
+          <p class="pull-quote-text">"The land remembers how we used it. Let's build energy that earns a better legacy."</p>
+        </div>
+
+        <div class="details-row">
+          <div class="detail-box">
+            <p class="detail-label">Dates</p>
+            <p class="detail-value">14–15 October<br />2026</p>
+          </div>
+          <div class="detail-box">
+            <p class="detail-label">Location</p>
+            <p class="detail-value">Kew Gardens<br />Conference Centre, London</p>
+          </div>
+          <div class="detail-box">
+            <p class="detail-label">Format</p>
+            <p class="detail-value">In-Person<br />Hybrid available</p>
+          </div>
+        </div>
+
+        <div class="cta-section">
+          <a href="#" class="cta-btn">Accept Invitation →</a>
+          <p class="cta-note">or visit <strong>terra2026.com/rsvp</strong> · Deadline 1 Sept 2026</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="card-footer">
+        <span class="footer-brand">TERRA</span>
+        <span class="footer-meta">TERRA ENERGY CONFERENCE 2026 · terra2026.com</span>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

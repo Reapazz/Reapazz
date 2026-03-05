@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGNITE 2026 — Name Badges</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0A0806;
+      font-family: 'Barlow', sans-serif;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    h2 {
+      color: rgba(244,241,236,0.25);
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-family: 'Roboto Mono', monospace;
+      text-align: center;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Badge */
+    .badge {
+      width: 340px;
+      background: #1E1A16;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(232,48,10,0.08);
+      position: relative;
+    }
+
+    /* Red top stripe */
+    .badge-stripe {
+      height: 5px;
+      background: #E8300A;
+    }
+
+    /* Halftone overlay */
+    .badge-halftone {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(244,241,236,0.06) 1px, transparent 1px);
+      background-size: 12px 12px;
+      pointer-events: none;
+    }
+
+    .badge-inner {
+      padding: 16px 22px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-punch-hole {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #0A0806;
+      border: 2px dashed rgba(232,48,10,0.4);
+      margin: 0 auto 14px;
+    }
+
+    .badge-conf-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.15em;
+      color: #E8300A;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .badge-conf-sub {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 7px;
+      letter-spacing: 0.2em;
+      color: rgba(240,237,232,0.2);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .badge-rule {
+      height: 1px;
+      background: rgba(244,241,236,0.08);
+      margin: 14px 0;
+    }
+
+    .badge-category {
+      display: inline-block;
+      background: rgba(232,48,10,0.12);
+      border: 1px solid rgba(232,48,10,0.25);
+      color: #E8300A;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge-category.speaker {
+      background: rgba(212,146,42,0.1);
+      border-color: rgba(212,146,42,0.3);
+      color: #D4922A;
+    }
+
+    .badge-category.vip {
+      background: rgba(212,146,42,0.15);
+      border-color: #D4922A;
+      color: #D4922A;
+    }
+
+    .badge-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px;
+      letter-spacing: 0.03em;
+      color: #F4F1EC;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .badge-role {
+      font-size: 12px;
+      color: rgba(240,237,232,0.45);
+      margin-bottom: 3px;
+    }
+
+    .badge-company {
+      font-size: 12px;
+      font-weight: 600;
+      color: #E8300A;
+      margin-bottom: 16px;
+    }
+
+    .badge-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 12px;
+      border-top: 1px solid rgba(244,241,236,0.06);
+    }
+
+    .badge-qr-box {
+      width: 60px; height: 60px;
+      background: rgba(244,241,236,0.05);
+      border: 1px solid rgba(244,241,236,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-id-block { text-align: right; }
+
+    .badge-id-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(240,237,232,0.2);
+      margin-bottom: 4px;
+    }
+
+    .badge-id-val {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      color: rgba(232,48,10,0.6);
+    }
+
+    /* Back badge */
+    .back-badge {
+      width: 340px;
+      background: #0E0B08;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .back-top {
+      background: #E8300A;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 20px) 100%, 0 100%);
+    }
+
+    .back-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.1em;
+      color: #F4F1EC;
+    }
+
+    .back-conf-sub {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 8px;
+      color: rgba(14,11,8,0.5);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .back-body { padding: 18px 22px 20px; }
+
+    .back-section-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,237,232,0.2);
+      margin-bottom: 10px;
+    }
+
+    .back-schedule {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .back-sched-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-left: 2px solid #E8300A;
+      background: rgba(232,48,10,0.06);
+    }
+
+    .back-sched-key {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 9px;
+      color: rgba(240,237,232,0.3);
+      letter-spacing: 0.1em;
+    }
+
+    .back-sched-val {
+      font-size: 11px;
+      font-weight: 500;
+      color: #F0EDE8;
+    }
+
+    .back-wifi {
+      background: #1E1A16;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-left: 2px solid #D4922A;
+    }
+
+    .back-wifi-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #D4922A;
+      margin-bottom: 3px;
+    }
+
+    .back-wifi-val {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      color: #F0EDE8;
+    }
+
+    .back-footer {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 8px;
+      color: rgba(240,237,232,0.15);
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(244,241,236,0.05);
+      letter-spacing: 0.1em;
+    }
+
+    .print-note {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      color: rgba(244,241,236,0.2);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>// IGNITE 2026 — Badge Designs (Print @ 100mm × 150mm)</h2>
+
+  <div class="badge-row">
+
+    <!-- Attendee FRONT -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">FRONT — ATTENDEE</p>
+      <div class="badge">
+        <div class="badge-stripe"></div>
+        <div class="badge-halftone"></div>
+        <div class="badge-inner">
+          <div class="badge-punch-hole"></div>
+          <p class="badge-conf-name">IGNITE</p>
+          <p class="badge-conf-sub">Energy Conference · London · 2026</p>
+          <div class="badge-rule"></div>
+          <div class="badge-category">Attendee</div>
+          <p class="badge-name">ALEXANDRA<br />MORRISON</p>
+          <p class="badge-role">Head of Energy Policy</p>
+          <p class="badge-company">Meridian Energy Group</p>
+          <div class="badge-bottom">
+            <div class="badge-qr-box">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="2" width="14" height="14" rx="0" stroke="#E8300A" stroke-width="1.5"/>
+                <rect x="5" y="5" width="8" height="8" fill="#E8300A"/>
+                <rect x="24" y="2" width="14" height="14" rx="0" stroke="#E8300A" stroke-width="1.5"/>
+                <rect x="27" y="5" width="8" height="8" fill="#E8300A"/>
+                <rect x="2" y="24" width="14" height="14" rx="0" stroke="#E8300A" stroke-width="1.5"/>
+                <rect x="5" y="27" width="8" height="8" fill="#E8300A"/>
+                <rect x="24" y="24" width="4" height="4" fill="#E8300A"/>
+                <rect x="30" y="24" width="4" height="4" fill="#E8300A"/>
+                <rect x="24" y="30" width="4" height="4" fill="#E8300A"/>
+                <rect x="30" y="30" width="4" height="4" fill="#E8300A"/>
+              </svg>
+            </div>
+            <div class="badge-id-block">
+              <p class="badge-id-label">Attendee ID</p>
+              <p class="badge-id-val">IGN-2026-0147</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Speaker FRONT -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">FRONT — SPEAKER</p>
+      <div class="badge">
+        <div class="badge-stripe" style="background: #D4922A;"></div>
+        <div class="badge-halftone"></div>
+        <div class="badge-inner">
+          <div class="badge-punch-hole"></div>
+          <p class="badge-conf-name">IGNITE</p>
+          <p class="badge-conf-sub">Energy Conference · London · 2026</p>
+          <div class="badge-rule"></div>
+          <div class="badge-category speaker">Speaker</div>
+          <p class="badge-name">DR. JAMES<br />OKAFOR</p>
+          <p class="badge-role">Director, Energy Transition</p>
+          <p class="badge-company" style="color:#D4922A;">International Energy Agency</p>
+          <div class="badge-bottom">
+            <div class="badge-qr-box">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="2" y="2" width="14" height="14" rx="0" stroke="#D4922A" stroke-width="1.5"/>
+                <rect x="5" y="5" width="8" height="8" fill="#D4922A"/>
+                <rect x="24" y="2" width="14" height="14" rx="0" stroke="#D4922A" stroke-width="1.5"/>
+                <rect x="27" y="5" width="8" height="8" fill="#D4922A"/>
+                <rect x="2" y="24" width="14" height="14" rx="0" stroke="#D4922A" stroke-width="1.5"/>
+                <rect x="5" y="27" width="8" height="8" fill="#D4922A"/>
+                <rect x="24" y="24" width="4" height="4" fill="#D4922A"/>
+                <rect x="30" y="24" width="4" height="4" fill="#D4922A"/>
+                <rect x="24" y="30" width="4" height="4" fill="#D4922A"/>
+                <rect x="30" y="30" width="4" height="4" fill="#D4922A"/>
+              </svg>
+            </div>
+            <div class="badge-id-block">
+              <p class="badge-id-label">Speaker ID</p>
+              <p class="badge-id-val" style="color:rgba(212,146,42,0.7);">IGN-SPK-0012</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back -->
+    <div>
+      <p class="print-note" style="margin-bottom:8px;">BACK — ALL BADGES</p>
+      <div class="back-badge">
+        <div class="back-top">
+          <span class="back-logo">IGNITE</span>
+          <span class="back-conf-sub">London<br />Oct 2026</span>
+        </div>
+        <div class="back-body">
+          <p class="back-section-label">// Schedule overview</p>
+          <div class="back-schedule">
+            <div class="back-sched-item">
+              <span class="back-sched-key">Day 1</span>
+              <span class="back-sched-val">14 Oct · Grand Hall, Level 2</span>
+            </div>
+            <div class="back-sched-item">
+              <span class="back-sched-key">Day 2</span>
+              <span class="back-sched-val">15 Oct · Pavilion + Breakouts</span>
+            </div>
+            <div class="back-sched-item">
+              <span class="back-sched-key">Reg.</span>
+              <span class="back-sched-val">08:00 – 09:30, Main Lobby</span>
+            </div>
+            <div class="back-sched-item">
+              <span class="back-sched-key">Help</span>
+              <span class="back-sched-val">+44 20 7946 0000</span>
+            </div>
+          </div>
+          <div class="back-wifi">
+            <p class="back-wifi-label">Conference Wi-Fi</p>
+            <p class="back-wifi-val">IGNITE_2026 · pw: energy2026</p>
+          </div>
+          <p class="back-footer">ignite2026.com · #IGNITE2026 · Badge must be worn at all times</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

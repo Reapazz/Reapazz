@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGNITE 2026 — Programme</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #060402;
+      font-family: 'Barlow', sans-serif;
+      color: #F0EDE8;
+      padding: 40px 20px;
+    }
+
+    .programme-wrapper { max-width: 800px; margin: 0 auto; }
+
+    .prog-header {
+      background: #0E0B08;
+      padding: 44px 52px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      border-left: 5px solid #E8300A;
+    }
+
+    .prog-header::after {
+      content: '2026';
+      position: absolute;
+      right: 40px; bottom: -20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 120px;
+      color: rgba(244,241,236,0.04);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .prog-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: #E8300A;
+      margin-bottom: 12px;
+    }
+
+    .prog-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      letter-spacing: 0.04em;
+      color: #F4F1EC;
+      line-height: 1;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .prog-subtitle {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: rgba(240,237,232,0.3);
+    }
+
+    .track-legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .track-dot {
+      width: 10px; height: 10px;
+    }
+
+    .track-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(240,237,232,0.3);
+    }
+
+    .day-block { margin-bottom: 24px; }
+
+    .day-header {
+      background: #1E1A16;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 5px solid #E8300A;
+    }
+
+    .day-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      color: #F4F1EC;
+    }
+
+    .day-date {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      color: #E8300A;
+      letter-spacing: 0.15em;
+    }
+
+    .session {
+      background: #0E0B08;
+      border-bottom: 1px solid rgba(244,241,236,0.04);
+      padding: 16px 24px;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .session:last-child {}
+    .session.keynote { border-left: 3px solid #E8300A; background: rgba(232,48,10,0.05); }
+    .session.panel { border-left: 3px solid #D4922A; background: rgba(212,146,42,0.04); }
+    .session.workshop { border-left: 3px solid rgba(240,237,232,0.2); background: rgba(244,241,236,0.02); }
+    .session.break { background: rgba(0,0,0,0.3); border-color: transparent; }
+
+    .session-time {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      color: rgba(240,237,232,0.25);
+      padding-top: 2px;
+    }
+
+    .session-tag {
+      display: inline-block;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      margin-bottom: 6px;
+    }
+
+    .session-tag.keynote { background: rgba(232,48,10,0.15); color: #E8300A; }
+    .session-tag.panel { background: rgba(212,146,42,0.12); color: #D4922A; }
+    .session-tag.workshop { background: rgba(244,241,236,0.06); color: rgba(240,237,232,0.4); }
+    .session-tag.break { background: rgba(244,241,236,0.04); color: rgba(240,237,232,0.2); }
+    .session-tag.networking { background: rgba(212,146,42,0.08); color: rgba(212,146,42,0.6); }
+
+    .session-title {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #F4F1EC;
+      margin-bottom: 4px;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .session.break .session-title {
+      font-weight: 400;
+      text-transform: none;
+      color: rgba(240,237,232,0.2);
+      font-size: 13px;
+    }
+
+    .session-speaker { font-size: 12px; color: rgba(240,237,232,0.4); }
+    .session-location {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      color: rgba(232,48,10,0.4);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="programme-wrapper">
+
+    <div class="prog-header">
+      <p class="prog-label">// OFFICIAL PROGRAMME</p>
+      <h1 class="prog-title">IGNITE 2026</h1>
+      <p class="prog-subtitle">14–15 OCTOBER · THE GRAND CONVENTION CENTRE, LONDON</p>
+    </div>
+
+    <div class="track-legend">
+      <div class="track-item"><div class="track-dot" style="background:#E8300A"></div><span class="track-label">Keynote</span></div>
+      <div class="track-item"><div class="track-dot" style="background:#D4922A"></div><span class="track-label">Panel</span></div>
+      <div class="track-item"><div class="track-dot" style="background:rgba(244,241,236,0.3)"></div><span class="track-label">Workshop</span></div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-title">DAY ONE — THE POWER SHIFT</span>
+        <span class="day-date">14 OCT 2026</span>
+      </div>
+
+      <div class="session break"><span class="session-time">08:00</span><div><span class="session-tag break">Registration</span><p class="session-title">Registration & Morning Coffee</p><p class="session-location">// Main Lobby, Ground Floor</p></div></div>
+
+      <div class="session keynote"><span class="session-time">09:30</span><div><span class="session-tag keynote">Opening Keynote</span><p class="session-title">No Delay. No Excuses. The Energy Transformation Starts Now.</p><p class="session-speaker">Dr. Sarah Chen — CEO, GridTech Global</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session panel"><span class="session-time">10:30</span><div><span class="session-tag panel">Panel</span><p class="session-title">Who Controls the Grid Controls the Future — Power, Politics and Infrastructure</p><p class="session-speaker">J. Okafor · L. Bergström · A. Reyes · M. Tanaka</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session break"><span class="session-time">12:00</span><div><span class="session-tag break">Break</span><p class="session-title">Lunch & Exhibition Floor</p><p class="session-location">// Pavilion Hall, Level 1</p></div></div>
+
+      <div class="session keynote"><span class="session-time">13:30</span><div><span class="session-tag keynote">Keynote</span><p class="session-title">Hydrogen at Industrial Scale: The Infrastructure We Need to Build Right Now</p><p class="session-speaker">Lena Bergström — CTO, NordPower</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session panel"><span class="session-time">14:30</span><div><span class="session-tag panel">Panel</span><p class="session-title">Storage Wars: Which Battery Tech Wins the Decade?</p><p class="session-speaker">Parallel sessions — Track A & Track B</p><p class="session-location">// Breakout Rooms 1A + 1B</p></div></div>
+
+      <div class="session break"><span class="session-time">15:45</span><div><span class="session-tag break">Break</span><p class="session-title">Afternoon Coffee</p><p class="session-location">// Foyer, Level 2</p></div></div>
+
+      <div class="session keynote"><span class="session-time">16:15</span><div><span class="session-tag keynote">Keynote</span><p class="session-title">Machine Intelligence and the Power Grid: Autonomous Energy Is Here</p><p class="session-speaker">Prof. Yuki Tanaka — Stanford Energy AI Lab</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session" style="border-left:3px solid #D4922A;background:rgba(212,146,42,0.04)"><span class="session-time">17:30</span><div><span class="session-tag networking">Networking</span><p class="session-title">Evening Reception — Day 1 Close</p><p class="session-location">// Rooftop Bar, Level 5</p></div></div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-title">DAY TWO — CAPITAL AND CONSEQUENCE</span>
+        <span class="day-date">15 OCT 2026</span>
+      </div>
+
+      <div class="session break"><span class="session-time">08:30</span><div><span class="session-tag break">Morning</span><p class="session-title">Morning Coffee & Exhibition</p><p class="session-location">// Pavilion Hall, Level 1</p></div></div>
+
+      <div class="session keynote"><span class="session-time">09:15</span><div><span class="session-tag keynote">Opening Keynote</span><p class="session-title">The Capital Stack: Where the $10 Trillion Goes and Who Decides</p><p class="session-speaker">Marcus Reid — Managing Partner, Apex Energy Capital</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session panel"><span class="session-time">10:15</span><div><span class="session-tag panel">Panel</span><p class="session-title">Regulation, Risk and Returns — The Rules That Will Make or Break the Transition</p><p class="session-speaker">M. Reid · Dr. A. Dubois · T. Nakamura · S. Al-Rashid</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session workshop"><span class="session-time">11:30</span><div><span class="session-tag workshop">Workshop</span><p class="session-title">Intensive Workshops: Offshore Wind / Grid Digitalisation / Emerging Markets</p><p class="session-speaker">Choose your track — 60-minute intensive sessions</p><p class="session-location">// Rooms 2A, 2B, 2C — Level 3</p></div></div>
+
+      <div class="session break"><span class="session-time">13:00</span><div><span class="session-tag break">Lunch</span><p class="session-title">Lunch & Working Roundtables</p><p class="session-location">// Pavilion Hall, Level 1</p></div></div>
+
+      <div class="session keynote"><span class="session-time">14:30</span><div><span class="session-tag keynote">Keynote</span><p class="session-title">Small Modular Reactors: The Nuclear Option the World Is Finally Ready For</p><p class="session-speaker">Dr. Fatima Al-Rashid — Global Nuclear Energy Forum</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session panel"><span class="session-time">15:30</span><div><span class="session-tag panel">Panel</span><p class="session-title">The Final Argument: Where Does Energy Go From Here?</p><p class="session-speaker">All keynote speakers · Open floor Q&A</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session break"><span class="session-time">16:30</span><div><span class="session-tag break">Close</span><p class="session-title">Closing Remarks & IGNITE Awards</p><p class="session-location">// Main Stage, Grand Hall</p></div></div>
+
+      <div class="session" style="border-left:3px solid #D4922A;background:rgba(212,146,42,0.04)"><span class="session-time">17:30</span><div><span class="session-tag networking">Networking</span><p class="session-title">Farewell Drinks</p><p class="session-location">// Pavilion Hall, Level 1</p></div></div>
+    </div>
+
+  </div>
+</body>
+</html>

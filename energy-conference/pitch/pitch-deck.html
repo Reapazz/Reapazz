@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Conference 2026 — Client Pitch Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&family=Bebas+Neue&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0A0A0A;
+      --white: #FFFFFF;
+      --light: #F8F7F5;
+      --mid: #E8E4DE;
+      --accent-pulse: #00F0FF;
+      --accent-terra: #3DBA6F;
+      --accent-ignite: #E8300A;
+      --muted: #6B6560;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--light);
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+    }
+
+    /* ══════════════════════════════
+       SLIDE LAYOUT
+    ══════════════════════════════ */
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 8%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide + .slide {
+      border-top: 1px solid rgba(10,10,10,0.06);
+    }
+
+    /* ── SLIDE 1: Cover ── */
+    .slide-cover {
+      background: #0A0A0A;
+      color: white;
+      padding: 0;
+    }
+
+    .cover-inner {
+      padding: 80px 8%;
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cover-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(0,240,255,0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 20% 80%, rgba(232,48,10,0.06) 0%, transparent 50%),
+                  radial-gradient(ellipse at 60% 60%, rgba(61,186,111,0.05) 0%, transparent 50%);
+    }
+
+    .cover-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 32px;
+    }
+
+    .cover-title-line1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      font-size: clamp(32px, 5vw, 52px);
+      color: rgba(255,255,255,0.5);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .cover-title-line2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(48px, 8vw, 88px);
+      color: #FFFFFF;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+
+    .cover-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.5);
+      max-width: 500px;
+      line-height: 1.6;
+      margin-bottom: 56px;
+    }
+
+    .cover-meta-row {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cover-meta-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .cover-meta-value {
+      font-weight: 600;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .cover-brand-dots {
+      position: absolute;
+      bottom: 60px;
+      right: 8%;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .brand-dot-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+
+    .brand-dot-label {
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* ── SLIDE 2: The Brief ── */
+    .slide-light { background: var(--white); }
+    .slide-cream { background: var(--light); }
+    .slide-dark { background: #0A0A0A; color: white; }
+    .slide-dark .section-label { color: rgba(255,255,255,0.3); }
+    .slide-dark .slide-title { color: white; }
+    .slide-dark p { color: rgba(255,255,255,0.65); }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .slide-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+
+    .slide-title em {
+      font-style: normal;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .body-text {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .body-text strong { color: var(--ink); font-weight: 600; }
+
+    /* Two col layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Cards */
+    .card-box {
+      border: 1px solid var(--mid);
+      padding: 28px 28px;
+      border-radius: 2px;
+    }
+
+    .card-box-dark {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 28px;
+      border-radius: 2px;
+    }
+
+    .card-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .card-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── SLIDE 3: Why This Conference ── */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+      margin: 36px 0;
+    }
+
+    .stat-cell {
+      background: var(--white);
+      padding: 24px 20px;
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .stat-desc {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* ── Brand comparison cards ── */
+    .brand-card {
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    }
+
+    .brand-card-header {
+      padding: 28px 28px 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-card-header.pulse { background: #0A0E27; }
+    .brand-card-header.terra { background: #0D1F12; }
+    .brand-card-header.ignite { background: #0E0B08; }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .brand-name.pulse { color: #00F0FF; }
+    .brand-name.terra { color: #3DBA6F; }
+    .brand-name.ignite { color: #E8300A; }
+
+    .brand-tagline {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      opacity: 0.45;
+    }
+
+    .brand-card-body {
+      background: white;
+      padding: 22px 24px;
+    }
+
+    .brand-palette {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .brand-color-swatch {
+      height: 20px;
+      border-radius: 2px;
+      flex: 1;
+    }
+
+    .brand-attr {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+
+    .brand-attr strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .brand-audience-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 1px;
+      margin-top: 10px;
+    }
+
+    .brand-audience-tag.pulse { background: rgba(0,240,255,0.1); color: #006B73; }
+    .brand-audience-tag.terra { background: rgba(61,186,111,0.1); color: #1F7A47; }
+    .brand-audience-tag.ignite { background: rgba(232,48,10,0.1); color: #9B1A00; }
+
+    /* ── Deliverables list ── */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .deliverable-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border: 1px solid var(--mid);
+      border-radius: 2px;
+      background: var(--white);
+    }
+
+    .deliverable-icon {
+      width: 32px; height: 32px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .deliverable-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .deliverable-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── Timeline preview ── */
+    .timeline-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin: 36px 0;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .timeline-phase {
+      flex: 1;
+      min-width: 120px;
+      position: relative;
+    }
+
+    .timeline-phase::after {
+      content: '→';
+      position: absolute;
+      top: 10px;
+      right: -8px;
+      color: var(--mid);
+      font-size: 14px;
+      z-index: 1;
+    }
+
+    .timeline-phase:last-child::after { display: none; }
+
+    .timeline-phase-bar {
+      height: 6px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-phase-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .timeline-phase-date {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    /* Phase colours */
+    .phase-1 .timeline-phase-bar { background: #C8B8FF; }
+    .phase-2 .timeline-phase-bar { background: #93C5FD; }
+    .phase-3 .timeline-phase-bar { background: #6EE7B7; }
+    .phase-4 .timeline-phase-bar { background: #FCD34D; }
+    .phase-5 .timeline-phase-bar { background: #FCA5A5; }
+    .phase-6 .timeline-phase-bar { background: #F87171; }
+
+    /* ── Next steps ── */
+    .next-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .next-step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1px solid var(--mid);
+      border-radius: 2px;
+    }
+
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--mid);
+      min-width: 32px;
+    }
+
+    .step-text strong {
+      font-weight: 600;
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .step-text span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── Close slide ── */
+    .slide-close {
+      background: #0A0A0A;
+      color: white;
+      text-align: center;
+    }
+
+    .close-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(40px, 6vw, 72px);
+      letter-spacing: -0.03em;
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .close-title em {
+      font-style: normal;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+      color: transparent;
+    }
+
+    .close-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.45);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
+
+    .contact-block {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 24px 40px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .contact-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      color: white;
+    }
+
+    .contact-detail {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .brand-trio-close {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .trio-chip {
+      padding: 8px 20px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .trio-chip.pulse { background: rgba(0,240,255,0.1); color: #00F0FF; border: 1px solid rgba(0,240,255,0.2); }
+    .trio-chip.terra { background: rgba(61,186,111,0.1); color: #3DBA6F; border: 1px solid rgba(61,186,111,0.2); }
+    .trio-chip.ignite { background: rgba(232,48,10,0.1); color: #E8300A; border: 1px solid rgba(232,48,10,0.2); }
+
+    /* ── Nav dots ── */
+    .nav-dots {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .nav-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.15);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-dot:hover { background: rgba(0,0,0,0.5); transform: scale(1.4); }
+
+    /* ── Utility ── */
+    .accent-line {
+      width: 48px; height: 3px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+
+    @media (max-width: 768px) {
+      .slide { padding: 60px 6%; }
+      .two-col, .three-col { grid-template-columns: 1fr; gap: 32px; }
+      .stat-strip { grid-template-columns: repeat(2, 1fr); }
+      .deliverables-grid { grid-template-columns: 1fr; }
+      .nav-dots { display: none; }
+      .cover-brand-dots { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation dots -->
+  <nav class="nav-dots">
+    <a href="#cover" class="nav-dot" title="Cover"></a>
+    <a href="#opportunity" class="nav-dot" title="The Opportunity"></a>
+    <a href="#conference" class="nav-dot" title="The Conference"></a>
+    <a href="#brands" class="nav-dot" title="Branding Concepts"></a>
+    <a href="#deliverables" class="nav-dot" title="What's Included"></a>
+    <a href="#timeline" class="nav-dot" title="Timeline"></a>
+    <a href="#next" class="nav-dot" title="Next Steps"></a>
+    <a href="#close" class="nav-dot" title="Contact"></a>
+  </nav>
+
+  <!-- ══ SLIDE 1: COVER ══ -->
+  <section class="slide slide-cover" id="cover">
+    <div class="cover-bg"></div>
+    <div class="cover-grid"></div>
+    <div class="cover-inner">
+      <p class="cover-eyebrow">Confidential · Client Presentation · March 2026</p>
+      <p class="cover-title-line1">Introducing your</p>
+      <h1 class="cover-title-line2">Energy<br />Conference<br />2026</h1>
+      <p class="cover-sub">A fully conceived conference concept — branding, guest experience, operational planning, and everything in between. Ready to pitch. Ready to produce.</p>
+      <div class="cover-meta-row">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Date</span>
+          <span class="cover-meta-value">14–15 October 2026</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Location</span>
+          <span class="cover-meta-value">London, UK</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Expected Attendance</span>
+          <span class="cover-meta-value">800+ Delegates</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Format</span>
+          <span class="cover-meta-value">In-Person + Hybrid</span>
+        </div>
+      </div>
+    </div>
+    <div class="cover-brand-dots">
+      <div class="brand-dot-item">
+        <div class="brand-dot" style="background:#00F0FF;"></div>
+        <span class="brand-dot-label">PULSE</span>
+      </div>
+      <div class="brand-dot-item">
+        <div class="brand-dot" style="background:#3DBA6F;"></div>
+        <span class="brand-dot-label">TERRA</span>
+      </div>
+      <div class="brand-dot-item">
+        <div class="brand-dot" style="background:#E8300A;"></div>
+        <span class="brand-dot-label">IGNITE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 2: THE OPPORTUNITY ══ -->
+  <section class="slide slide-light" id="opportunity">
+    <p class="section-label">01 — The Opportunity</p>
+    <div class="two-col">
+      <div>
+        <h2 class="slide-title">The energy sector needs <em>a room</em> it can trust.</h2>
+        <p class="body-text">
+          The global energy transition is the defining economic story of our era — and it is moving faster than any single sector event has kept pace with. Decision-makers across <strong>infrastructure, finance, policy, and technology</strong> are desperate for a high-quality forum where real conversations happen.<br /><br />
+          This conference is that forum. Built from scratch to serve the most senior people in the room — not a trade show, not a lecture series. A genuine gathering of the people who decide what happens next.
+        </p>
+      </div>
+      <div>
+        <div class="stat-strip" style="grid-template-columns:1fr 1fr; margin-top: 0;">
+          <div class="stat-cell">
+            <p class="stat-number">$10T</p>
+            <p class="stat-desc">estimated global energy investment needed by 2035 (IEA)</p>
+          </div>
+          <div class="stat-cell">
+            <p class="stat-number">68%</p>
+            <p class="stat-desc">of senior energy executives cite peer networking as #1 conference value</p>
+          </div>
+          <div class="stat-cell">
+            <p class="stat-number">800+</p>
+            <p class="stat-desc">target attendees — curated, senior, decision-making</p>
+          </div>
+          <div class="stat-cell">
+            <p class="stat-number">28</p>
+            <p class="stat-desc">world-class speakers across 2 days, 6 tracks</p>
+          </div>
+        </div>
+        <p class="body-text mt-16" style="font-size:13px;">
+          <strong>The gap:</strong> The largest energy conferences skew toward trade exhibitions, not thought leadership. The most exclusive forums are invite-only and inaccessible. We sit in the middle — curated, prestigious, and open to the right people.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 3: THE CONFERENCE ══ -->
+  <section class="slide slide-cream" id="conference">
+    <p class="section-label">02 — The Conference</p>
+    <h2 class="slide-title">Two days. Three themes.<br /><em>One conversation that matters.</em></h2>
+
+    <div class="stat-strip">
+      <div class="stat-cell">
+        <p class="stat-number" style="color: #0A0A0A;">Day 1</p>
+        <p class="stat-desc"><strong>The Shifting Grid</strong><br />Technology, infrastructure and the new energy map</p>
+      </div>
+      <div class="stat-cell">
+        <p class="stat-number" style="color: #0A0A0A;">Day 2</p>
+        <p class="stat-desc"><strong>Markets, Policy & Capital</strong><br />Finance, regulation and who controls the transition</p>
+      </div>
+      <div class="stat-cell">
+        <p class="stat-number" style="color: #0A0A0A;">28</p>
+        <p class="stat-desc">Speakers across Keynotes, Panels, Workshops and Roundtables</p>
+      </div>
+      <div class="stat-cell">
+        <p class="stat-number" style="color: #0A0A0A;">3</p>
+        <p class="stat-desc">Parallel workshop tracks with facilitated breakout sessions</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p class="body-text">
+          The programme is structured to move from <strong>big-picture vision</strong> to <strong>actionable specifics</strong>. Day one establishes the landscape — where the technology and infrastructure are heading. Day two turns to the decisions that capital and policy need to make.<br /><br />
+          Every session is <strong>designed for depth over breadth</strong> — no panel has more than four voices, keynotes are limited to 40 minutes, and workshops are genuinely interactive.
+        </p>
+      </div>
+      <div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="deliverable-item">
+            <div class="deliverable-icon" style="background:#F0FFF4; color:#3DBA6F;">🎤</div>
+            <div>
+              <p class="deliverable-title">5 Keynote Addresses</p>
+              <p class="deliverable-desc">World-class speakers, 40 min each + Q&A</p>
+            </div>
+          </div>
+          <div class="deliverable-item">
+            <div class="deliverable-icon" style="background:#EFF6FF; color:#3B82F6;">🗣</div>
+            <div>
+              <p class="deliverable-title">3 Panel Discussions</p>
+              <p class="deliverable-desc">4 voices each, moderated, audience Q&A</p>
+            </div>
+          </div>
+          <div class="deliverable-item">
+            <div class="deliverable-icon" style="background:#FFFBEB; color:#D97706;">🛠</div>
+            <div>
+              <p class="deliverable-title">3 Workshop Tracks</p>
+              <p class="deliverable-desc">90-minute intensive facilitated sessions</p>
+            </div>
+          </div>
+          <div class="deliverable-item">
+            <div class="deliverable-icon" style="background:#FFF1F2; color:#E8300A;">🏆</div>
+            <div>
+              <p class="deliverable-title">Awards Ceremony</p>
+              <p class="deliverable-desc">Closing day — recognising excellence in energy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 4: BRANDING CONCEPTS ══ -->
+  <section class="slide slide-light" id="brands">
+    <p class="section-label">03 — Branding Concepts</p>
+    <h2 class="slide-title">Three concepts.<br /><em>Each fully formed.</em></h2>
+    <p class="body-text" style="margin-bottom: 36px;">We have developed three complete brand identities, each with its own visual language, tone of voice, and audience positioning. All three share the same operational backbone — the choice is about which story you want to tell.</p>
+
+    <div class="three-col">
+
+      <!-- PULSE -->
+      <div class="brand-card">
+        <div class="brand-card-header pulse">
+          <p class="brand-name pulse">PULSE</p>
+          <p class="brand-tagline">Where energy meets intelligence.</p>
+        </div>
+        <div class="brand-card-body">
+          <div class="brand-palette">
+            <div class="brand-color-swatch" style="background:#0A0E27;"></div>
+            <div class="brand-color-swatch" style="background:#00F0FF;"></div>
+            <div class="brand-color-swatch" style="background:#7B2FBE;"></div>
+            <div class="brand-color-swatch" style="background:#F0F4FF;"></div>
+          </div>
+          <p class="brand-attr"><strong>Aesthetic:</strong> Electric, data-driven, dark tech</p>
+          <p class="brand-attr"><strong>Typography:</strong> Space Grotesk + JetBrains Mono</p>
+          <p class="brand-attr"><strong>Tone:</strong> Authoritative, precise, forward-looking</p>
+          <p class="brand-attr mt-8"><strong>Best for:</strong> Technology-forward positioning; AI, grid digitalisation, energy data audience</p>
+          <span class="brand-audience-tag pulse">Tech & Innovation Audience</span>
+        </div>
+      </div>
+
+      <!-- TERRA -->
+      <div class="brand-card">
+        <div class="brand-card-header terra">
+          <p class="brand-name terra">TERRA</p>
+          <p class="brand-tagline">Energy in harmony with the world.</p>
+        </div>
+        <div class="brand-card-body">
+          <div class="brand-palette">
+            <div class="brand-color-swatch" style="background:#0D1F12;"></div>
+            <div class="brand-color-swatch" style="background:#3DBA6F;"></div>
+            <div class="brand-color-swatch" style="background:#C47A2A;"></div>
+            <div class="brand-color-swatch" style="background:#F5F2EA;"></div>
+          </div>
+          <p class="brand-attr"><strong>Aesthetic:</strong> Sustainable, warm, organic precision</p>
+          <p class="brand-attr"><strong>Typography:</strong> Playfair Display + DM Sans</p>
+          <p class="brand-attr"><strong>Tone:</strong> Grounded, warm, responsible, optimistic</p>
+          <p class="brand-attr mt-8"><strong>Best for:</strong> Sustainability-led positioning; renewables, policy, ESG-conscious audiences</p>
+          <span class="brand-audience-tag terra">Sustainability Audience</span>
+        </div>
+      </div>
+
+      <!-- IGNITE -->
+      <div class="brand-card">
+        <div class="brand-card-header ignite">
+          <p class="brand-name ignite">IGNITE</p>
+          <p class="brand-tagline">Power the conversation. Fuel the future.</p>
+        </div>
+        <div class="brand-card-body">
+          <div class="brand-palette">
+            <div class="brand-color-swatch" style="background:#0E0B08;"></div>
+            <div class="brand-color-swatch" style="background:#E8300A;"></div>
+            <div class="brand-color-swatch" style="background:#D4922A;"></div>
+            <div class="brand-color-swatch" style="background:#F4F1EC;"></div>
+          </div>
+          <p class="brand-attr"><strong>Aesthetic:</strong> Bold, industrial, commanding</p>
+          <p class="brand-attr"><strong>Typography:</strong> Bebas Neue + Barlow</p>
+          <p class="brand-attr"><strong>Tone:</strong> Bold, challenging, urgent, authentic</p>
+          <p class="brand-attr mt-8"><strong>Best for:</strong> Industry-insider positioning; executives, operators, finance-facing audiences</p>
+          <span class="brand-audience-tag ignite">Industry & Finance Audience</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="body-text mt-32" style="font-size:13px; text-align:center; max-width:100%;">
+      Each brand includes: <strong>Full brand guidelines · Designed invitation · Name badges (attendee + speaker) · Conference programme</strong>
+    </p>
+  </section>
+
+  <!-- ══ SLIDE 5: DELIVERABLES ══ -->
+  <section class="slide slide-cream" id="deliverables">
+    <p class="section-label">04 — What's Included</p>
+    <h2 class="slide-title">Everything you need.<br /><em>Front and back.</em></h2>
+    <p class="body-text">This pitch pack is not a starting point — it is a complete working package. Everything below is ready now, for whichever brand direction you choose.</p>
+
+    <div class="deliverables-grid">
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#F0F9FF; color:#0369A1;">🎨</div>
+        <div>
+          <p class="deliverable-title">3 × Full Brand Packages</p>
+          <p class="deliverable-desc">Colour palettes, typography system, logo guidance, tone of voice, photography direction and application rules for PULSE, TERRA, and IGNITE.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#FFF7ED; color:#C2410C;">✉️</div>
+        <div>
+          <p class="deliverable-title">3 × Designed Invitations</p>
+          <p class="deliverable-desc">Print-ready HTML/design comps for each brand. Fully branded, guest-personalised, with event details, speakers teaser and RSVP CTA.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#F0FFF4; color:#15803D;">🪪</div>
+        <div>
+          <p class="deliverable-title">3 × Badge Sets</p>
+          <p class="deliverable-desc">Front and back designs for Attendee, Speaker, and VIP tiers. Print-ready at 100mm × 150mm. Includes QR code placeholder, ID field, schedule and WiFi details.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#F5F3FF; color:#7C3AED;">📋</div>
+        <div>
+          <p class="deliverable-title">3 × Conference Programmes</p>
+          <p class="deliverable-desc">Full two-day programme for each brand. Includes all sessions, speakers, times, room locations and track colour-coding.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#FFF1F2; color:#BE123C;">📅</div>
+        <div>
+          <p class="deliverable-title">Master Planning Timeline</p>
+          <p class="deliverable-desc">7-phase timeline from concept to post-event — 60+ tasks across all departments, with owners and deadlines from now through October 2026.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#ECFDF5; color:#065F46;">⏱</div>
+        <div>
+          <p class="deliverable-title">Run of Show</p>
+          <p class="deliverable-desc">Minute-by-minute operational bible for setup day, Day 1, and Day 2 — including all session cues, AV calls, catering timings, and emergency protocols.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#EFF6FF; color:#1D4ED8;">🎤</div>
+        <div>
+          <p class="deliverable-title">Speaker Management System</p>
+          <p class="deliverable-desc">Full roster tracker, speaker briefing template, A/V requirements tracker, VIP logistics, fees and contracts register, and contingency plan.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#FFFBEB; color:#B45309;">📦</div>
+        <div>
+          <p class="deliverable-title">Vendor & Supplier Checklist</p>
+          <p class="deliverable-desc">Full procurement list: venue options + requirements, AV spec, catering plan, print brief, photography, technology, staffing, insurance and compliance.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#F0FFF4; color:#166534;">💷</div>
+        <div>
+          <p class="deliverable-title">Full Budget Template</p>
+          <p class="deliverable-desc">Detailed income and expenditure model. Projected ~£900k revenue against ~£430k cost base — ~52% gross margin at target capacity. All line items broken out.</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon" style="background:#FDF4FF; color:#7E22CE;">📊</div>
+        <div>
+          <p class="deliverable-title">This Pitch Deck</p>
+          <p class="deliverable-desc">Client-ready presentation summarising the full concept, all three brands, the opportunity, deliverables, timeline and next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 6: TIMELINE ══ -->
+  <section class="slide slide-light" id="timeline">
+    <p class="section-label">05 — Timeline Overview</p>
+    <h2 class="slide-title">From today to October.<br /><em>A clear path forward.</em></h2>
+    <p class="body-text">The full planning timeline has 7 phases and 60+ tasks. Here is the shape of it at a glance.</p>
+
+    <div class="timeline-row mt-32">
+      <div class="timeline-phase phase-1">
+        <div class="timeline-phase-bar"></div>
+        <p class="timeline-phase-label">Foundation</p>
+        <p class="timeline-phase-date">Oct–Jan 2026</p>
+      </div>
+      <div class="timeline-phase phase-2">
+        <div class="timeline-phase-bar"></div>
+        <p class="timeline-phase-label">Build</p>
+        <p class="timeline-phase-date">Feb–Apr 2026</p>
+      </div>
+      <div class="timeline-phase phase-3">
+        <div class="timeline-phase-bar"></div>
+        <p class="timeline-phase-label">Marketing</p>
+        <p class="timeline-phase-date">May–Jun 2026</p>
+      </div>
+      <div class="timeline-phase phase-4">
+        <div class="timeline-phase-bar"></div>
+        <p class="timeline-phase-label">Lock-In</p>
+        <p class="timeline-phase-date">Jul–Aug 2026</p>
+      </div>
+      <div class="timeline-phase phase-5">
+        <div class="timeline-phase-bar"></div>
+        <p class="timeline-phase-label">Countdown</p>
+        <p class="timeline-phase-date">Sep–Oct 8</p>
+      </div>
+      <div class="timeline-phase phase-6">
+        <div class="timeline-phase-bar"></div>
+        <p class="timeline-phase-label">Execution</p>
+        <p class="timeline-phase-date">14–15 Oct</p>
+      </div>
+    </div>
+
+    <div class="two-col mt-24">
+      <div>
+        <p class="body-text">
+          <strong>We are currently in Phase 1.</strong> The earliest critical decisions are venue selection and brand approval — both have a target of January/February 2026 to keep the broader timeline intact.<br /><br />
+          Speaker outreach begins in February. Early-bird ticket sales open alongside the website launch in February. The first public announcement typically requires at least one confirmed keynote name — that is the Day 1 priority once a brand is approved.
+        </p>
+      </div>
+      <div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="deliverable-item" style="border-left: 3px solid #C8B8FF;">
+            <div><p class="deliverable-title">Immediate priority</p><p class="deliverable-desc">Brand approval · Venue decision · Core team confirmed</p></div>
+          </div>
+          <div class="deliverable-item" style="border-left: 3px solid #93C5FD;">
+            <div><p class="deliverable-title">February 2026</p><p class="deliverable-desc">Website live · Tickets open · Speaker outreach begins</p></div>
+          </div>
+          <div class="deliverable-item" style="border-left: 3px solid #6EE7B7;">
+            <div><p class="deliverable-title">March–April 2026</p><p class="deliverable-desc">First keynote announced · Sponsors confirmed · Campaign live</p></div>
+          </div>
+          <div class="deliverable-item" style="border-left: 3px solid #FCD34D;">
+            <div><p class="deliverable-title">July–August 2026</p><p class="deliverable-desc">Programme locked · Print to production · RSVP deadline</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 7: NEXT STEPS ══ -->
+  <section class="slide slide-cream" id="next">
+    <p class="section-label">06 — Next Steps</p>
+    <h2 class="slide-title">What happens<br /><em>after this meeting.</em></h2>
+    <p class="body-text">We are ready to move as soon as you are. Here is what we propose:</p>
+
+    <div class="next-steps">
+      <div class="next-step">
+        <span class="step-num">01</span>
+        <div class="step-text">
+          <strong>Select your brand direction</strong>
+          <span>Choose from PULSE, TERRA, or IGNITE — or brief us on a hybrid approach. We can adapt any element of any brand once a direction is confirmed.</span>
+        </div>
+      </div>
+      <div class="next-step">
+        <span class="step-num">02</span>
+        <div class="step-text">
+          <strong>Confirm scope and team</strong>
+          <span>Agree which elements you take in-house vs. which we manage. Define the role split across event direction, content, comms, ops, and sponsorship.</span>
+        </div>
+      </div>
+      <div class="next-step">
+        <span class="step-num">03</span>
+        <div class="step-text">
+          <strong>Venue decision — within 4 weeks</strong>
+          <span>We will accompany you on site visits and advise on the shortlist. A signed venue contract is the single most important first milestone.</span>
+        </div>
+      </div>
+      <div class="next-step">
+        <span class="step-num">04</span>
+        <div class="step-text">
+          <strong>Speaker wish list review</strong>
+          <span>We review the speaker roster together, prioritise outreach order, and agree the approach for Tier 1 keynote conversations.</span>
+        </div>
+      </div>
+      <div class="next-step">
+        <span class="step-num">05</span>
+        <div class="step-text">
+          <strong>Finalise engagement terms</strong>
+          <span>Once scope is agreed, we confirm terms of engagement and sign off — then we move into production mode immediately.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 8: CLOSE ══ -->
+  <section class="slide slide-close" id="close">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.03) 0%, transparent 70%);"></div>
+    <div style="text-align:center; position:relative; z-index:1;">
+      <p class="section-label" style="color:rgba(255,255,255,0.25); text-align:center; margin-bottom:32px;">07 — Let's build this together</p>
+      <h2 class="close-title">Ready when<br /><em>you are.</em></h2>
+      <p class="close-sub">The concept is done. The brand is ready. The timeline is mapped. All that's left is the decision to start.</p>
+
+      <div class="contact-block">
+        <p class="contact-name">[Your Name]</p>
+        <p class="contact-detail">[Your Title] · [Your Organisation]</p>
+        <p class="contact-detail">[your@email.com] · [+44 XXX XXX XXXX]</p>
+      </div>
+
+      <div class="brand-trio-close">
+        <div class="trio-chip pulse">PULSE</div>
+        <div class="trio-chip terra">TERRA</div>
+        <div class="trio-chip ignite">IGNITE</div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
